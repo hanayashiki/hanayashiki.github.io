@@ -1,0 +1,677 @@
+<html>
+
+<head>
+  <title>MyBiz</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus {
+        outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+    }
+
+    @font-face {
+      font-family: "Stem Light";
+      src: url("assets/fonts/Stem-Light.otf");
+    }
+
+    @font-face {
+      font-family: "Geometos";
+      src: url("assets/fonts/Geometos.ttf");
+    }
+
+    @font-face {
+      font-family: "Central W00 Medium";
+      src: url("assets/fonts/Central W00 Medium.ttf");
+    }
+
+    .wrapper {
+      background-color: white;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: 130px;
+      padding: 0 110px;
+    }
+
+    .menu-primary {
+      font-family: Stem Light;
+      cursor: pointer;
+    }
+
+    .menu-secondary {
+      font-family: sans-serif;
+      color: gainsboro;
+      padding-left: 24px;
+      cursor: pointer;
+    }
+
+    header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: 670px;
+      padding-left: 100px;
+      background-image: url("assets/images/lawyer.jpg");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .sign-up {
+      height: 400px;
+      width: 350px;
+      background-color: #0d3c5d;
+      padding: 50px 40px;
+      color: white;
+    }
+    
+    .sign-up-subtitle {
+      font-family: Stem Light;
+    }
+
+    .sign-up-title {
+      font-family: Stem Light;
+      font-size: 32px;
+    }
+
+    .sign-up-prompt {
+      font-family: sans-serif;
+      font-style: italic;
+      color: #f9dd15;
+    }
+
+    .sign-up-input {
+      background-color: white;
+      height: 56px;
+      margin: 24px 0;
+      padding: 12px;
+    }
+
+    .sign-up-input input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      font-size: 18px;
+      font-family: Stem Light;
+    }
+
+    .sign-up-button {
+      font-family: Central W00 Medium;
+      height: 50px;
+      padding: 0 16px; 
+      font-weight: 100;
+      background-color: #f9dd15;
+    }
+
+    .features-container {
+      padding: 120px 80px;
+      background-color: white;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .features-item {
+      display: flex;
+      flex-direction: column;
+      padding-right: 52px;
+    }
+
+    .features-item-title {
+      font-family: Stem Light;
+      line-height: 36px;
+    }
+
+    .features-item-content {
+      font-family: sans-serif;
+      font-size: 12px;
+      line-height: 20px;
+      color: #838282;
+    }
+
+    .quote-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 360px;
+      background-color: #f4f4f4;
+    }
+
+    .quote-container-quote {
+      font-family: Stem Light;
+      font-size: 20px;
+      line-height: 48px;
+    }
+
+    .quote-container-author {
+      font-family: sans-serif;
+      color: #838282;
+    }
+
+    .quote-container-author b {
+      font-family: sans-serif;
+      color: black;
+    }
+
+    .prices-container {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: 56px 90px;
+      font-family: Stem Light;
+    }
+
+    .prices-background {
+      background-image: url("assets/images/glasses.png");
+      background-position: bottom 0% left 50%;
+      background-size: 130%;
+      background-attachment: fixed;
+      filter: grayscale(100%) brightness(1.4) contrast(0.25);
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+    }
+
+    .prices-background-cover {
+      background-color: white;
+      opacity: 0.6;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+
+    .prices-container-title-container {
+      z-index: 10;
+    }
+
+    .prices-container-title {
+      font-size: 18px;
+      line-height: 40px;
+      text-align: center;
+    }
+
+    .prices-container-subtitle {
+      color: #838282;
+      text-align: center;
+    }
+
+    .prices-items-container {
+      display: flex;
+      flex-direction: row;
+      z-index: 10;
+    }
+
+    .prices-item {
+      flex: 1;
+      height: 490px;
+      background-image: url("assets/images/grid.png");
+      background-size: 150%;
+      background-color: white;
+      background-position: center;
+      position: relative;
+    }
+
+    .prices-item-background-cover {
+      position: absolute;
+      background-color: white;
+      opacity: 0.8;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+
+    .prices-item-inner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 65px 40px;
+    }
+
+    .prices-item-title {
+      margin-bottom: 36px;
+    }
+
+    .prices-item-feature {
+      font-size: 12px;
+      color: #474646;
+      margin-bottom: 18px;
+    }
+
+    .prices-item-price {
+      font-family: sans-serif;
+      font-size: 28px;
+      text-align: center;
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .prices-item-button {
+      font-family: Central W00 Medium;
+      height: 52px;
+      padding: 0 28px; 
+      font-weight: 100;
+      background-color: #0d3c5d;
+      color: white;
+    }
+
+    .trial-container {
+      height: 450px;
+      background-image: url("assets/images/notebook.jpg");
+      background-position: center;
+      background-size: cover;
+      position: relative;
+      font-family: Stem Light;
+      color: white;
+    }
+
+    .trial-container-background-cover {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      background-color: #0d3c5d;
+      opacity: 0.8;
+    }
+
+    .trial-container-inner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trial-title {
+      font-size: 24px;
+      line-height: 48px;
+    }
+
+    .trial-subtitle {
+      font-size: 12px;
+      font-family: sans-serif;
+    }
+
+    .trial-button {
+      font-family: Central W00 Medium;
+      height: 50px;
+      padding: 0 24px; 
+      font-weight: 100;
+      background-color: #f9dd15;
+    }
+
+    footer {
+      background-color: #1c2530;
+      height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Stem Light;
+      color: white;
+    }
+
+    .footer-title {
+      font-size: 18px;
+      line-height: 36px;
+    }
+
+    .footer-address {
+      font-size: 14px;
+      color:#bdb7b7
+    }
+
+    .footer-icons {
+      display: flex;
+    }
+
+    .footer-icons > *:not(:last-child) {
+      margin-right: 30px;
+    }
+
+    .footer-icon {
+      height: 32;
+      width: 32;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <main class="container">
+      
+      <nav>
+        <div class="menu-primary">
+          MENU
+        </div>
+
+        <div style="flex: 1"></div>
+
+        <div class="menu-secondary">
+          <a href="page2.html#about">
+            About
+          </a>
+        </div>
+        <div class="menu-secondary">
+          <a href="page2.html#projects">
+            Projects
+          </a>
+        </div>
+        <div class="menu-secondary">
+          <a href="page2.html#services">
+            Services
+          </a>
+        </div>
+
+      </nav>
+
+      <header>
+
+        <form class="sign-up">
+          <div class="sign-up-subtitle">
+            DON'T WAIT
+          </div>
+
+          <div class="sign-up-title">
+            IMPROVE <br>
+            YOUR BUSINESS <br>
+            TODAY
+          </div>
+
+          <div class="sign-up-prompt">
+            - Get your hands on MyBiz -
+          </div>
+
+          <div class="sign-up-input">
+            <input>
+          </div>
+
+          <button class="sign-up-button">
+            SIGN UP FOR FREE!
+          </button>
+
+        </form>
+        
+      </header>
+
+      <article>
+        <section class="features-container">
+
+          <div class="features-item">
+            <div class="features-item-title">
+              AMAZING FEATURES #1
+            </div>
+
+            <div class="features-item-content">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed malesuada faucibus ex nec uttricies. Donec maths egestas nisi non pretium. Suspendisse nec eras ut erat facilisis maximus. In congue et leo in varius. Vestibulum sit amet fells ornare, commodo orci ut, feugiat lorem. 
+            </div>
+          </div>
+
+          <div class="features-item">
+            <div class="features-item-title">
+              AMAZING FEATURES #2
+            </div>
+
+            <div class="features-item-content">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed malesuada faucibus ex nec uttricies. Donec maths egestas nisi non pretium. Suspendisse nec eras ut erat facilisis maximus. In congue et leo in varius. Vestibulum sit amet fells ornare, commodo orci ut, feugiat lorem. 
+            </div>
+          </div>
+
+          <div class="features-item">
+            <div class="features-item-title">
+              AMAZING FEATURES #3
+            </div>
+
+            <div class="features-item-content">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed malesuada faucibus ex nec uttricies. Donec maths egestas nisi non pretium. Suspendisse nec eras ut erat facilisis maximus. In congue et leo in varius. Vestibulum sit amet fells ornare, commodo orci ut, feugiat lorem. 
+            </div>
+          </div>
+
+        </section>
+
+        <section class="quote-container">
+          <div class="quote-container-quote">
+            "I COULDN'T HAVE ASKED FOR MORE THAN THIS. MYBIZ IS THE NEXT KILLER APP."
+          </div>
+
+          <div class="quote-container-author">
+            <b>John Doe</b>, CEO & Founder, MyBiz
+          </div>
+        </section>
+
+        <section class="prices-container">
+          <div class="prices-background"></div>
+          <div class="prices-background-cover"></div>
+
+          <div class="prices-container-title-container">
+            <div class="prices-container-title">
+              PRICES
+            </div>
+            <div class="prices-container-subtitle">
+              AFFORDABLE FOR EVERYONE
+            </div>
+          </div>
+
+          <div style="height: 80px">
+
+          </div>
+
+          <div class="prices-items-container">
+            <div class="prices-item">
+              <div class="prices-item-background-cover">
+              </div>
+
+              <div class="prices-item-inner">
+                <div class="prices-item-title">
+                  BASIC PLAN
+                </div>
+
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #1
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #2
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #3
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #4
+                </div>
+
+                <div class="prices-item-price">
+                  $29.99
+                  <br/>
+                  Monthly
+                </div>
+
+                <button class="prices-item-button">
+                  BUY NOW
+                </button>
+              </div>
+
+            </div>
+
+            <div style="width: 40px"></div>
+
+            <div class="prices-item">
+              <div class="prices-item-background-cover">
+              </div>
+
+              <div class="prices-item-inner">
+                <div class="prices-item-title">
+                  STANDARD PLAN
+                </div>
+
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #1
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #2
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #3
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #4
+                </div>
+
+                <div class="prices-item-price">
+                  $39.99
+                  <br/>
+                  Monthly
+                </div>
+
+                <button class="prices-item-button">
+                  BUY NOW
+                </button>
+              </div>
+
+            </div>
+
+            <div style="width: 40px"></div>
+
+            <div class="prices-item">
+              <div class="prices-item-background-cover">
+              </div>
+
+              <div class="prices-item-inner">
+                <div class="prices-item-title">
+                  COMPORATE PLAN
+                </div>
+
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #1
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #2
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #3
+                </div>
+                <div class="prices-item-feature">
+                  Plan Amazing Feature #4
+                </div>
+
+                <div class="prices-item-price">
+                  $49.99
+                  <br/>
+                  Monthly
+                </div>
+
+                <button class="prices-item-button">
+                  BUY NOW
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="trial-container">
+          <div class="trial-container-background-cover"></div>
+          <div class="trial-container-inner">
+            <div class="trial-title">
+              TRY THE BEST APP IN THE MARKET
+            </div>
+            <div class="trial-subtitle">
+              tell more why your software is amazing and why users need to sign up
+            </div>
+
+            <div style="height: 32px"></div>
+
+            <button class="trial-button">
+              TRY IT FOR FREE
+            </button>
+          </div>
+
+        </section>
+
+      </article>
+
+      <footer>
+        <div class="footer-title">
+          MY BIZ
+        </div>
+
+        <div class="footer-address">
+          224 Grant Ave, Redondo Beach, CA, 90278 310.555.1212 Ext. 3 for Business Needs
+        </div>
+
+        <div style="height: 40px"></div>
+
+        <div class="footer-icons">
+          <a href="https://www.facebook.com">
+            <img class="footer-icon" src="assets/images/facebook.png" />
+          </a>
+          <a href="https://www.twitter.com">
+            <img class="footer-icon" src="assets/images/twitter.png" />
+          </a>
+          <a href="https://www.instagram.com">
+            <img class="footer-icon" src="assets/images/instagram.png" />
+          </a>
+          <a href="https://www.youtube.com">
+            <img class="footer-icon" src="assets/images/youtube.png" />
+          </a>
+          <a href="https://www.plus.google.com">
+            <img class="footer-icon" src="assets/images/googleplus.png" />
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+
+</html>
