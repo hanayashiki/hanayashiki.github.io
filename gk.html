@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>
+          GGKK
+        </title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1.0, width=device-width">
+        <script src="gk.js" defer>
+        </script>
+        <style>
+            body {
+                height: 100%;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                margin: 0;
+            }
+
+            .pic {
+              background-image: url("imgs/Lark20210926-215737.jpg");
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+              filter: blur(4px);
+              position: absolute;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              left: 0;
+            }
+
+            .front {
+              position: absolute;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              left: 0;
+              font-size: 50px;
+              text-align: center;
+              color: white;
+              font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+            }
+
+            .text {
+              text-shadow: 2px 2px 5px rgb(0 0 0 / 75%);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="pic">
+        </div>
+
+        <div class="front">
+          <div class="text">
+            GK <br>
+            已经 <span id="days">-</span> 天
+          </div>
+        </div>
+    </body>
+</html>
