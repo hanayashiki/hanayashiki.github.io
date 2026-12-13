@@ -2,3 +2,4 @@ const days = Math.floor((new Date().getTime() - new Date(2018, 9 - 1, 12).getTim
 
 document.querySelector('#days').innerHTML = days;
 document.title = `GK 已经 ${days} 天！`;
+
